@@ -1,0 +1,199 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.container {
+  display: inline-flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  cursor: pointer;
+  user-select: none;
+}
+
+.disabled .wrapper {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+
+  &:focus-visible + .checkbox {
+    @include focus-visible;
+  }
+
+  &:checked + .checkbox {
+    background-color: $primary-color;
+    border-color: $primary-color;
+  }
+
+  &:indeterminate + .checkbox {
+    background-color: $primary-color;
+    border-color: $primary-color;
+  }
+
+  &:checked + .checkbox .checkIcon {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  &:indeterminate + .checkbox .indeterminateIcon {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  &:indeterminate + .checkbox .checkIcon {
+    opacity: 0;
+  }
+}
+
+.checkbox {
+  @include inline-flex-center;
+  position: relative;
+  flex-shrink: 0;
+  background-color: $white;
+  border: 2px solid $border-color;
+  border-radius: $radius-sm;
+  transition: all $transition-fast $transition-timing;
+}
+
+$size-variants: (
+  "sm": 16px,
+  "md": 20px,
+  "lg": 24px,
+);
+
+@each $size, $value in $size-variants {
+  .#{$size} .checkbox {
+    width: $value;
+    height: $value;
+  }
+}
+
+.wrapper:hover .checkbox {
+  border-color: $primary-color;
+}
+
+.disabled .wrapper:hover .checkbox {
+  border-color: $border-color;
+}
+
+.error {
+  & .checkbox {
+    border-color: $danger-color;
+  }
+
+  &.input:checked + .checkbox {
+    background-color: $danger-color;
+    border-color: $danger-color;
+  }
+}
+
+.checkIcon,
+.indeterminateIcon {
+  position: absolute;
+  color: $white;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all $transition-fast $transition-timing;
+}
+
+$icon-sizes: (
+  "sm": 14px,
+  "md": 16px,
+  "lg": 18px,
+);
+
+@each $size, $value in $icon-sizes {
+  .#{$size} {
+    & .checkIcon,
+    & .indeterminateIcon {
+      width: $value;
+      height: $value;
+    }
+  }
+}
+
+.label {
+  font-size: $font-size-base;
+  color: $text-primary;
+}
+
+.sm .label {
+  font-size: $font-size-sm;
+}
+
+.lg .label {
+  font-size: $font-size-lg;
+}
+
+.disabled .label {
+  color: $text-tertiary;
+}
+
+.message {
+  padding-left: 28px; // Align with label (checkbox width + gap)
+}
+
+.sm .message {
+  padding-left: 24px;
+}
+
+.lg .message {
+  padding-left: 32px;
+}
+
+.helperText {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+}
+
+.errorText {
+  font-size: $font-size-sm;
+  color: $danger-color;
+}
+
+.group {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.groupLabel {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $text-primary;
+  margin-bottom: $spacing-sm;
+}
+
+.groupItems {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.group-vertical .groupItems {
+  flex-direction: column;
+}
+
+.group-horizontal .groupItems {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+}
+
+.groupMessage {
+  margin-top: $spacing-xs;
+}
+
+.groupError .groupLabel {
+  color: $danger-color;
+}

@@ -1,0 +1,132 @@
+// Modal Component Styles
+
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+@use "sass:map";
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: $z-index-modal-backdrop;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: $spacing-lg;
+  overflow-y: auto;
+  background-color: rgba($black, 0.5);
+  animation: fadeIn $transition-slow ease-out;
+
+  &.centered {
+    align-items: center;
+  }
+}
+
+.modal {
+  @include flex-column;
+  position: relative;
+  width: 100%;
+  max-height: calc(100vh - #{$spacing-lg * 2});
+  background-color: $white;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-xl;
+  animation: slideIn $transition-base ease-out;
+  outline: none;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+$modal-sizes: (
+  "sm": 400px,
+  "md": 500px,
+  "lg": 700px,
+  "xl": 900px,
+);
+@each $size, $value in $modal-sizes {
+  .#{$size} {
+    max-width: $value;
+  }
+}
+
+.full {
+  max-width: calc(100vw - #{$spacing-lg * 2});
+  max-height: calc(100vh - #{$spacing-lg * 2});
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md $spacing-lg;
+  border-bottom: 1px solid $gray-200;
+  flex-shrink: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $gray-900;
+  line-height: $line-height-tight;
+}
+
+.closeButton {
+  @include flex-center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin-left: auto;
+  color: $gray-500;
+  background: none;
+  border: none;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: $gray-700;
+    background-color: $gray-100;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-color;
+    outline-offset: 2px;
+  }
+}
+
+.body {
+  flex: 1;
+  padding: $spacing-lg;
+  overflow-y: auto;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  border-top: 1px solid $gray-200;
+  flex-shrink: 0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

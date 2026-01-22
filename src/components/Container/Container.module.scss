@@ -1,0 +1,37 @@
+@use "sass:map";
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+$container-variants: (
+  "sm": 640px,
+  "md": 768px,
+  "lg": 1024px,
+  "xl": 1280px,
+  "full": 100%,
+);
+
+@each $size, $value in $container-variants {
+  .#{$size} {
+    max-width: $value;
+  }
+}
+
+.centered {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.padding {
+  padding-left: $spacing-md;
+  padding-right: $spacing-md;
+
+  @include respond-to(md) {
+    padding-left: $spacing-lg;
+    padding-right: $spacing-lg;
+  }
+
+  @include respond-to(lg) {
+    padding-left: $spacing-lg;
+    padding-right: $spacing-lg;
+  }
+}

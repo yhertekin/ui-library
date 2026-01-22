@@ -1,0 +1,223 @@
+// Pagination Component Styles
+
+@use "sass:color";
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+@use "sass:map";
+
+.pagination {
+  display: inline-flex;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.button {
+  @include inline-flex-center;
+  font-weight: $font-weight-medium;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: all $transition-fast;
+  user-select: none;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+$pagination-sizes: (
+  "sm": (
+    "min-width": 28px,
+    "height": 28px,
+    "padding": 0 8px,
+    "font-size": $font-size-sm,
+    "border-radius": $radius-sm,
+  ),
+  "md": (
+    "min-width": 36px,
+    "height": 36px,
+    "padding": 0 12px,
+    "font-size": $font-size-base,
+    "border-radius": $radius-md,
+  ),
+  "lg": (
+    "min-width": 44px,
+    "height": 44px,
+    "padding": 0 16px,
+    "font-size": $font-size-lg,
+    "border-radius": $radius-md,
+  ),
+);
+@each $size, $config in $pagination-sizes {
+  .#{$size} {
+    .button {
+      min-width: map.get($config, "min-width");
+      height: map.get($config, "height");
+      padding: map.get($config, "padding");
+      font-size: map.get($config, "font-size");
+      border-radius: map.get($config, "border-radius");
+    }
+    .ellipsis {
+      min-width: map.get($config, "min-width");
+      font-size: map.get($config, "font-size");
+    }
+  }
+}
+
+.default {
+  .button {
+    color: $gray-700;
+    background-color: transparent;
+
+    &:hover:not(:disabled) {
+      background-color: $gray-100;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary-color;
+      outline-offset: 2px;
+    }
+
+    &.active {
+      background-color: $primary-color;
+      color: white;
+
+      &:hover:not(:disabled) {
+        background-color: color.adjust($primary-color, $lightness: -10%);
+      }
+    }
+  }
+
+  .nav {
+    color: $gray-600;
+
+    &:hover:not(:disabled) {
+      color: $gray-900;
+      background-color: $gray-100;
+    }
+  }
+}
+
+.outlined {
+  .button {
+    color: $gray-700;
+    background-color: white;
+    border: 1px solid $gray-300;
+
+    &:hover:not(:disabled) {
+      background-color: $gray-50;
+      border-color: $gray-400;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary-color;
+      outline-offset: 2px;
+    }
+
+    &.active {
+      background-color: $primary-color;
+      border-color: $primary-color;
+      color: white;
+
+      &:hover:not(:disabled) {
+        background-color: color.adjust($primary-color, $lightness: -10%);
+        border-color: color.adjust($primary-color, $lightness: -10%);
+      }
+    }
+  }
+
+  .list {
+    gap: 0;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+  }
+
+  .button + .button,
+  li + li .button {
+    margin-left: -1px;
+  }
+
+  li:first-child .button {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  li:last-child .button {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  li:not(:first-child):not(:last-child) .button {
+    border-radius: 0;
+  }
+
+  .ellipsis {
+    // flex-grow: 1;
+    height: calc(100% - 2px);
+    border: 1px solid $gray-300;
+    background-color: white;
+    margin-left: -1px;
+  }
+}
+
+.simple {
+  .list {
+    gap: 8px;
+  }
+
+  .button {
+    color: $gray-600;
+    background: none;
+    padding: 0 4px;
+    min-width: auto;
+    height: auto;
+
+    &:hover:not(:disabled) {
+      color: $primary-color;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary-color;
+      outline-offset: 2px;
+    }
+
+    &.active {
+      color: $primary-color;
+      font-weight: $font-weight-semibold;
+    }
+  }
+
+  .page {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    &.active {
+      text-decoration: none;
+    }
+  }
+}
+
+.ellipsis {
+  @include inline-flex-center;
+  color: $gray-500;
+  user-select: none;
+}
+
+.icon {
+  font-size: 1.2em;
+  line-height: 1;
+}
+
+.disabled {
+  pointer-events: none;
+  opacity: 0.6;
+}

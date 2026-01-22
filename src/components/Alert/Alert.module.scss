@@ -1,0 +1,114 @@
+@use "sass:color";
+@use "sass:map";
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+$alert-variants: (
+  "info": (
+    "base": $info-color,
+    "border-opacity": 0.2,
+    "title-darken": -15%,
+  ),
+  "success": (
+    "base": $success-color,
+    "border-opacity": 0.2,
+    "title-darken": -15%,
+  ),
+  "warning": (
+    "base": $warning-color,
+    "border-opacity": 0.3,
+    "title-darken": -25%,
+  ),
+  "error": (
+    "base": $danger-color,
+    "border-opacity": 0.2,
+    "title-darken": -10%,
+  ),
+);
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  border-radius: $radius-lg;
+  border: 1px solid transparent;
+
+  @each $variant, $config in $alert-variants {
+    &.#{$variant} {
+      $base-color: map.get($config, "base");
+      background-color: rgba($base-color, 0.1);
+      border-color: rgba($base-color, map.get($config, "border-opacity"));
+
+      .icon {
+        $icon-dark: map.get($config, "icon-darken");
+
+        @if $icon-dark {
+          color: color.adjust($base-color, $lightness: $icon-dark);
+        } @else {
+          color: $base-color;
+        }
+      }
+
+      .title {
+        color: color.adjust(
+          $base-color,
+          $lightness: map.get($config, "title-darken")
+        );
+      }
+    }
+  }
+}
+
+.icon {
+  @include flex-center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+.title {
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-base;
+  line-height: $line-height-tight;
+  margin-bottom: $spacing-xs;
+}
+.message {
+  font-size: $font-size-sm;
+  color: $gray-700;
+  line-height: $line-height-normal;
+}
+.content:not(:has(.title)) .message {
+  margin: 0;
+}
+.action {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.dismissButton {
+  @include flex-center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: -4px -4px -4px 0;
+  color: $gray-500;
+  background: none;
+  border: none;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: all $transition-fast;
+  &:hover {
+    color: $gray-700;
+    background-color: rgba($black, 0.05);
+  }
+  &:focus-visible {
+    outline: 2px solid $primary-color;
+    outline-offset: 2px;
+  }
+}

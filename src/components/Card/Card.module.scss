@@ -1,0 +1,140 @@
+@use "sass:map";
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.card {
+  @include flex-column;
+  background-color: $white;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  transition: all $transition-base $transition-timing;
+}
+
+$card-variants: (
+  "default": (
+    "box-shadow": $shadow-sm,
+    "border": 1px solid $border-color,
+  ),
+  "elevated": (
+    "box-shadow": $shadow-lg,
+    "border": none,
+  ),
+  "outlined": (
+    "box-shadow": none,
+    "border": 1px solid $border-color,
+  ),
+);
+
+@each $variant, $config in $card-variants {
+  .#{$variant} {
+    box-shadow: map.get($config, "box-shadow");
+    border: map.get($config, "border");
+  }
+}
+
+$padding-variants: (
+  "none": 0,
+  "sm": $spacing-sm,
+  "md": $spacing-md,
+  "lg": $spacing-lg,
+);
+
+@each $padding, $value in $padding-variants {
+  .padding-#{$padding} {
+    .header,
+    .body,
+    .footer {
+      padding: $value;
+    }
+  }
+}
+
+.clickable {
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    @include focus-visible;
+  }
+
+  &.elevated:hover {
+    box-shadow: $shadow-xl;
+  }
+
+  &.outlined:hover {
+    border-color: $primary-color;
+    box-shadow: $shadow-sm;
+  }
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-md;
+  border-bottom: 1px solid $border-color;
+}
+
+.headerContent {
+  flex: 1;
+  min-width: 0; // Allow text truncation
+}
+
+.title {
+  margin: 0;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  line-height: $line-height-tight;
+}
+
+.subtitle {
+  margin: $spacing-xs 0 0;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  line-height: $line-height-normal;
+}
+
+.headerAction {
+  flex-shrink: 0;
+}
+
+.body {
+  flex: 1;
+  color: $text-primary;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  border-top: 1px solid $border-color;
+}
+
+$align-variants: (
+  "left": flex-start,
+  "center": center,
+  "right": flex-end,
+  "between": space-between,
+);
+
+@each $align, $value in $align-variants {
+  .align-#{$align} {
+    justify-content: $value;
+  }
+}

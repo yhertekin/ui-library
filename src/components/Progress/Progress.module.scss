@@ -1,0 +1,118 @@
+// Progress Component Styles
+
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+@use "sass:map";
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  width: 100%;
+}
+
+.track {
+  flex: 1;
+  background-color: $gray-200;
+  border-radius: $radius-full;
+  overflow: hidden;
+}
+
+$progress-sizes: (
+  "sm": (
+    "height": 4px,
+    "font-size": $font-size-xs,
+    "min-width": 32px,
+  ),
+  "md": (
+    "height": 8px,
+    "font-size": $font-size-sm,
+    "min-width": 40px,
+  ),
+  "lg": (
+    "height": 12px,
+    "font-size": $font-size-base,
+    "min-width": 48px,
+  ),
+);
+
+@each $size, $config in $progress-sizes {
+  .#{$size} {
+    .track {
+      height: map.get($config, "height");
+    }
+
+    .label {
+      font-size: map.get($config, "font-size");
+      min-width: map.get($config, "min-width");
+    }
+  }
+}
+
+.bar {
+  height: 100%;
+  border-radius: $radius-full;
+  transition: width $transition-base ease-out;
+}
+
+$progress-variants: (
+  "primary": $primary-color,
+  "success": $success-color,
+  "warning": $warning-color,
+  "danger": $danger-color,
+  "info": $info-color,
+);
+
+@each $variant, $value in $progress-variants {
+  .#{$variant} {
+    background-color: $value;
+  }
+}
+
+.striped {
+  background-image: linear-gradient(
+    45deg,
+    rgba($white, 0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba($white, 0.15) 50%,
+    rgba($white, 0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+}
+
+.animated {
+  animation: progress-stripes 1s linear infinite;
+}
+
+@keyframes progress-stripes {
+  from {
+    background-position: 1rem 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+.indeterminate {
+  width: 30% !important;
+  animation: indeterminate 1.5s ease-in-out infinite;
+}
+
+@keyframes indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+.label {
+  flex-shrink: 0;
+  color: $gray-600;
+  font-weight: $font-weight-medium;
+  text-align: right;
+}

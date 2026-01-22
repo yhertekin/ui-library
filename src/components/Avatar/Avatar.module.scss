@@ -1,0 +1,139 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+@use "sass:map";
+
+.avatar {
+  @include inline-flex-center;
+  position: relative;
+  background-color: $gray-300;
+  color: $white;
+  font-weight: $font-weight-medium;
+  user-select: none;
+  flex-shrink: 0;
+  // overflow: hidden;
+}
+
+$avatar-sizes: (
+  "xs": (
+    "size": 24px,
+    "font": 10px,
+  ),
+  "sm": (
+    "size": 32px,
+    "font": 12px,
+  ),
+  "md": (
+    "size": 40px,
+    "font": 14px,
+  ),
+  "lg": (
+    "size": 48px,
+    "font": 16px,
+  ),
+  "xl": (
+    "size": 64px,
+    "font": 20px,
+  ),
+  "xxl": (
+    // 2xl is not working do not modify this name
+    "size": 80px,
+    "font": 24px,
+  ),
+);
+
+@each $name, $props in $avatar-sizes {
+  .#{$name} {
+    width: map.get($props, "size");
+    height: map.get($props, "size");
+    font-size: map.get($props, "font");
+  }
+}
+
+.circle {
+  border-radius: 50%;
+}
+.square {
+  border-radius: $radius-md;
+}
+
+.bordered {
+  border: 2px solid $white;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.initials {
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.fallback {
+  @include flex-center;
+  color: $gray-500;
+}
+.fallbackIcon {
+  width: 60%;
+  height: 60%;
+}
+
+$status-variants: (
+  "online": $success-color,
+  "offline": $gray-400,
+  "away": $warning-color,
+  "busy": $danger-color,
+);
+
+.status {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%;
+  height: 25%;
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 50%;
+  border: 2px solid white;
+  z-index: 200;
+
+  @each $status, $value in $status-variants {
+    &-#{$status} {
+      background-color: $value;
+    }
+  }
+}
+
+.group {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.groupItem {
+  margin-left: -8px;
+  transition: transform $transition-fast;
+
+  &:last-child {
+    margin-left: 0;
+  }
+
+  &:hover {
+    z-index: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.overflow {
+  background-color: $gray-200;
+  color: $gray-600;
+}
+
+.overflowText {
+  font-size: inherit;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+}

@@ -1,0 +1,90 @@
+@use "sass:map";
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.flex {
+  display: flex;
+}
+
+.inline {
+  display: inline-flex;
+}
+
+$flex-directions: (
+  "row": row,
+  "row-reverse": row-reverse,
+  "column": column,
+  "column-reverse": column-reverse,
+);
+@each $direction, $value in $flex-directions {
+  .direction-#{$direction} {
+    flex-direction: $value;
+  }
+}
+
+$flex-wraps: (
+  "nowrap": nowrap,
+  "wrap": wrap,
+  "wrap-reverse": wrap-reverse,
+);
+@each $wrap, $value in $flex-wraps {
+  .wrap-#{$wrap} {
+    flex-wrap: $value;
+  }
+}
+
+$flex-aligns: (
+  "start": flex-start,
+  "center": center,
+  "end": flex-end,
+  "stretch": stretch,
+  "baseline": baseline,
+);
+@each $align, $value in $flex-aligns {
+  .align-#{$align} {
+    align-items: $value;
+  }
+}
+
+$flex-justifys: (
+  "start": flex-start,
+  "center": center,
+  "end": flex-end,
+  "between": space-between,
+  "around": space-around,
+  "evenly": space-evenly,
+);
+@each $justify, $value in $flex-justifys {
+  .justify-#{$justify} {
+    justify-content: $value;
+  }
+}
+
+$flex-gaps: (
+  "none": 0,
+  "xs": $spacing-xs,
+  "sm": $spacing-sm,
+  "md": $spacing-md,
+  "lg": $spacing-lg,
+  "xl": $spacing-xl,
+  "2xl": $spacing-2xl,
+);
+@each $gap, $value in $flex-gaps {
+  .gap-#{$gap} {
+    gap: $value;
+  }
+  .row-gap-#{$gap} {
+    row-gap: $value;
+  }
+  .col-gap-#{$gap} {
+    column-gap: $value;
+  }
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.fullHeight {
+  height: 100%;
+}

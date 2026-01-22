@@ -1,0 +1,129 @@
+@use "sass:color";
+@use "sass:map";
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+$badge-variants: (
+  "default": (
+    "base": $gray-200,
+    "text": $gray-700,
+    "outline-text": $gray-600,
+    "outline-border": $gray-300,
+  ),
+  "primary": (
+    "base": $primary-color,
+    "text": $white,
+  ),
+  "secondary": (
+    "base": $secondary-color,
+    "text": $white,
+  ),
+  "success": (
+    "base": $success-color,
+    "text": $white,
+  ),
+  "warning": (
+    "base": $warning-color,
+    "text": $gray-900,
+    "outline-text": color.adjust($warning-color, $lightness: -15%),
+  ),
+  "danger": (
+    "base": $danger-color,
+    "text": $white,
+  ),
+  "info": (
+    "base": $info-color,
+    "text": $white,
+  ),
+);
+
+.badge {
+  @include inline-flex-center;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: $radius-sm;
+  width: fit-content;
+  transition:
+    background-color $transition-fast,
+    color $transition-fast;
+
+  @each $variant, $config in $badge-variants {
+    $base: map.get($config, "base");
+
+    // Solid Versiyonlar (.primary, .success vb.)
+    &.#{$variant} {
+      background-color: $base;
+      color: map.get($config, "text");
+    }
+
+    // Outline Versiyonlar (.outline.primary vb.)
+    .outline.#{$variant} {
+      background-color: transparent;
+      border: 1px solid map.get($config, "outline-border") or $base;
+      color: map.get($config, "outline-text") or $base;
+    }
+  }
+}
+
+$size-variants: (
+  "sm": (
+    "padding": 2px 6px,
+    "font-size": $font-size-xs,
+    "gap": 4px,
+  ),
+  "md": (
+    "padding": 4px 8px,
+    "font-size": $font-size-sm,
+    "gap": 6px,
+  ),
+  "lg": (
+    "padding": 6px 12px,
+    "font-size": $font-size-base,
+    "gap": 8px,
+  ),
+);
+
+@each $size, $config in $size-variants {
+  .#{$size} {
+    padding: map.get($config, "padding");
+    font-size: map.get($config, "font-size");
+    gap: map.get($config, "gap");
+  }
+}
+
+.pill {
+  border-radius: $radius-full;
+}
+
+$dot-size-variants: (
+  "sm": 6px,
+  "md": 8px,
+  "lg": 10px,
+);
+
+.dot {
+  padding: 0;
+  border-radius: 50%;
+
+  @each $dot-size, $size in $dot-size-variants {
+    &.#{$dot-size} {
+      width: $size;
+      height: $size;
+    }
+  }
+  // Outline dots
+  &.outline {
+    border-width: 2px;
+  }
+}
+
+.icon {
+  @include inline-flex-center;
+  flex-shrink: 0;
+
+  svg {
+    width: 1em;
+    height: 1em;
+  }
+}

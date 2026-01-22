@@ -1,0 +1,159 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+@use "sass:map";
+
+.button {
+  @include inline-flex-center;
+  gap: $spacing-sm;
+
+  font-family: $font-family-base;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: all $transition-base $transition-timing;
+
+  border: 1px solid transparent;
+  outline: none;
+
+  &:focus-visible {
+    @include focus-visible;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+$button-sizes: (
+  "sm": (
+    "padding": $spacing-xs $spacing-sm,
+    "font": $font-size-sm,
+    "height": 32px,
+    "icon": 14px,
+  ),
+  "md": (
+    "padding": $spacing-sm $spacing-md,
+    "font": $font-size-base,
+    "height": 40px,
+    "icon": 16px,
+  ),
+  "lg": (
+    "padding": $spacing-md $spacing-lg,
+    "font": $font-size-lg,
+    "height": 48px,
+    "icon": 20px,
+  ),
+);
+
+@each $name, $size in $button-sizes {
+  .#{$name} {
+    padding: map.get($size, "padding");
+    font-size: map.get($size, "font");
+    height: map.get($size, "height");
+
+    .icon {
+      width: map.get($size, "icon");
+      height: map.get($size, "icon");
+    }
+  }
+}
+
+$button-variants: (
+  "primary": (
+    "bg": $primary-color,
+    "text": $white,
+  ),
+  "secondary": (
+    "bg": $gray-600,
+    "text": $white,
+  ),
+  "danger": (
+    "bg": $danger-color,
+    "text": $white,
+  ),
+);
+
+@each $variant, $config in $button-variants {
+  .#{$variant} {
+    @include button-variant(map.get($config, "bg"), map.get($config, "text"));
+  }
+}
+
+.outline {
+  @include button-outline($primary-color, $primary-color);
+}
+
+.ghost {
+  background-color: transparent;
+  color: $gray-700;
+  border-color: transparent;
+
+  &:hover:not(:disabled) {
+    background-color: $gray-100;
+  }
+  &:active:not(:disabled) {
+    background-color: $gray-200;
+  }
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.loading {
+  position: relative;
+  color: transparent;
+  .content {
+    visibility: hidden;
+  }
+}
+
+.icon {
+  @include inline-flex-center;
+  flex-shrink: 0;
+
+  .svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.content {
+  @include inline-flex-center;
+  //   display: inline-flex; //   align-items: center;
+}
+
+.spinner {
+  @include inline-flex-center;
+  position: absolute;
+}
+
+.spinnerIcon {
+  width: 18px;
+  height: 18px;
+  animation: spin 1s linear infinite;
+  color: currentColor;
+
+  .loading & {
+    color: $white;
+  }
+
+  .loading.outline &,
+  .loading.ghost & {
+    color: $primary-color;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

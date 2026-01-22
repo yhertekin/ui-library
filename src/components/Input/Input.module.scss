@@ -1,0 +1,169 @@
+@use "sass:map";
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.container {
+  @include flex-column;
+  gap: $spacing-xs;
+}
+
+.fullWidth {
+  width: 100%;
+}
+.label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $text-primary;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: $white;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  transition: all $transition-base $transition-timing;
+
+  &:hover:not(.disabled):not(.error) {
+    border-color: $border-color-hover;
+  }
+
+  &:focus-within:not(.disabled) {
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+  }
+
+  &.error {
+    border-color: $danger-color;
+
+    &:focus-within {
+      box-shadow: 0 0 0 3px rgba($danger-color, 0.1);
+    }
+  }
+
+  &.disabled {
+    background-color: $gray-100;
+    cursor: not-allowed;
+
+    .input {
+      cursor: not-allowed;
+      color: $text-tertiary;
+    }
+  }
+}
+
+$input-sizes: (
+  "sm": (
+    "height": 32px,
+    "padding": $spacing-sm,
+    "font-size": $font-size-sm,
+    "icon-width": 14px,
+    "icon-height": 14px,
+    "padding-left": $spacing-xs,
+    "padding-right": $spacing-xs,
+  ),
+  "md": (
+    "height": 40px,
+    "padding": $spacing-md,
+    "font-size": $font-size-base,
+    "icon-width": 16px,
+    "icon-height": 16px,
+    "padding-left": $spacing-sm,
+    "padding-right": $spacing-sm,
+  ),
+  "lg": (
+    "height": 48px,
+    "padding": $spacing-lg,
+    "font-size": $font-size-lg,
+    "icon-width": 20px,
+    "icon-height": 20px,
+    "padding-left": $spacing-sm,
+    "padding-right": $spacing-sm,
+  ),
+);
+
+@each $size, $config in $input-sizes {
+  .#{$size} {
+    height: map.get($config, "height");
+    padding: 0 map.get($config, "padding");
+
+    .input {
+      font-size: map.get($config, "font-size");
+    }
+    .icon {
+      width: map.get($config, "icon-width");
+      height: map.get($config, "icon-height");
+    }
+
+    &.hasLeftIcon {
+      padding-left: map.get($config, "padding-left");
+
+      .input {
+        padding-left: map.get($config, "padding-left");
+      }
+    }
+
+    &.hasRightIcon {
+      padding-right: map.get($config, "padding-right");
+
+      .input {
+        padding-right: map.get($config, "padding-right");
+      }
+    }
+  }
+}
+
+.input {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: $font-family-base;
+  color: $text-primary;
+  outline: none;
+
+  &::placeholder {
+    color: $text-tertiary;
+  }
+
+  // Remove default browser styles for number inputs
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  &[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  // Remove default search input styles
+  &::-webkit-search-cancel-button,
+  &::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+}
+
+.icon {
+  @include flex-center;
+  flex-shrink: 0;
+  color: $text-tertiary;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.helperText {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+}
+
+.errorText {
+  font-size: $font-size-sm;
+  color: $danger-color;
+}

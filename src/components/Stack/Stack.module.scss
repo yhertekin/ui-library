@@ -1,0 +1,73 @@
+@use "sass:map";
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.stack {
+  display: flex;
+
+  &.vertical {
+    flex-direction: column;
+    &.reverse {
+      flex-direction: column-reverse;
+    }
+  }
+
+  &.horizontal {
+    flex-direction: row;
+    &.reverse {
+      flex-direction: row-reverse;
+    }
+  }
+
+  $spacings: (
+    "none": 0,
+    "xs": $spacing-xs,
+    "sm": $spacing-sm,
+    "md": $spacing-md,
+    "lg": $spacing-lg,
+    "xl": $spacing-xl,
+    "2xl": $spacing-2xl,
+  );
+
+  @each $name, $value in $spacings {
+    &.spacing-#{$name} {
+      gap: $value;
+    }
+  }
+
+  $align-values: start, center, end, stretch, baseline;
+  @each $val in $align-values {
+    &.align-#{$val} {
+      @if $val == start or $val == end {
+        align-items: flex-#{$val};
+      } @else {
+        align-items: $val;
+      }
+    }
+  }
+
+  $justify-values: (
+    "start": flex-start,
+    "center": center,
+    "end": flex-end,
+    "between": space-between,
+    "around": space-around,
+    "evenly": space-evenly,
+  );
+
+  @each $name, $value in $justify-values {
+    &.justify-#{$name} {
+      justify-content: $value;
+    }
+  }
+
+  &.wrap {
+    flex-wrap: wrap;
+  }
+  &.fullWidth {
+    width: 100%;
+  }
+  &.fullHeight {
+    height: 100%;
+  }
+}

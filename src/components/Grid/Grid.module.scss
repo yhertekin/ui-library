@@ -1,0 +1,87 @@
+@use "sass:list";
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.grid {
+  display: grid;
+  width: 100%;
+}
+
+@for $i from 1 through 12 {
+  .cols-#{$i} {
+    grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
+  }
+}
+
+$grid-breakpoints: ("sm", "md", "lg", "xl");
+
+@each $bp in $grid-breakpoints {
+  @include respond-to($bp) {
+    @for $i from 1 through 12 {
+      .cols-#{$bp}-#{$i} {
+        grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
+      }
+    }
+  }
+}
+
+$grid-gaps: (
+  "none": 0,
+  "xs": $spacing-xs,
+  "sm": $spacing-sm,
+  "md": $spacing-md,
+  "lg": $spacing-lg,
+  "xl": $spacing-xl,
+  "2xl": $spacing-2xl,
+);
+
+@each $gap, $value in $grid-gaps {
+  .gap-#{$gap} {
+    gap: $value;
+  }
+  .row-gap-#{$gap} {
+    row-gap: $value;
+  }
+  .col-gap-#{$gap} {
+    column-gap: $value;
+  }
+}
+
+$grid-aligns: start, center, end, stretch;
+
+@each $align in $grid-aligns {
+  .align-#{$align} {
+    align-items: $align;
+  }
+  .justify-#{$align} {
+    justify-items: $align;
+  }
+}
+
+.item {
+  min-width: 0; // Prevent overflow
+}
+
+@for $i from 1 through 12 {
+  .span-#{$i} {
+    grid-column: span #{$i};
+  }
+}
+
+.span-full {
+  grid-column: 1 / -1;
+}
+
+@each $bp in $grid-breakpoints {
+  @include respond-to($bp) {
+    @for $i from 1 through 12 {
+      .span-#{$bp}-#{$i} {
+        grid-column: span #{$i} / span #{$i};
+      }
+    }
+
+    .span-#{$bp}-full {
+      grid-column: 1 / -1;
+    }
+  }
+}

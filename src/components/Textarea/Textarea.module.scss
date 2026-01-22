@@ -1,0 +1,106 @@
+// Textarea Component Styles
+
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+@use "sass:list";
+
+.container {
+  @include flex-column;
+  gap: $spacing-xs;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $text-primary;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: $spacing-sm $spacing-md;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  color: $text-primary;
+  background-color: $white;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  transition: all $transition-base $transition-timing;
+  outline: none;
+
+  &::placeholder {
+    color: $text-tertiary;
+  }
+
+  &:hover:not(:disabled):not(.error) {
+    border-color: $border-color-hover;
+  }
+
+  &:focus:not(:disabled) {
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+  }
+
+  &.error {
+    border-color: $danger-color;
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba($danger-color, 0.1);
+    }
+  }
+
+  &.disabled {
+    background-color: $gray-100;
+    color: $text-tertiary;
+    cursor: not-allowed;
+  }
+}
+
+$textarea-resizes: none, vertical, horizontal, both;
+@each $resize in $textarea-resizes {
+  .resize-#{$resize} {
+    resize: $resize;
+  }
+}
+
+.autoGrow {
+  resize: none;
+  overflow: hidden;
+}
+
+.bottomRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: $spacing-md;
+  min-height: 20px;
+}
+
+.messages {
+  flex: 1;
+}
+
+.helperText {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+}
+
+.errorText {
+  font-size: $font-size-sm;
+  color: $danger-color;
+}
+
+.charCount {
+  font-size: $font-size-sm;
+  color: $text-tertiary;
+  flex-shrink: 0;
+}
+
+.charCountLimit {
+  color: $danger-color;
+}

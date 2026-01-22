@@ -1,0 +1,141 @@
+@use "sass:color";
+@use "sass:map";
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.container {
+  display: inline-flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  cursor: pointer;
+  user-select: none;
+
+  &:hover .switch {
+    background-color: $gray-400;
+  }
+}
+
+$switch-sizes: (
+  "sm": (
+    "width": 32px,
+    "height": 18px,
+    "thumb": 14px,
+    "translate": 14px,
+    "msg-pad": 40px,
+    "font": $font-size-sm,
+  ),
+  "md": (
+    "width": 44px,
+    "height": 24px,
+    "thumb": 20px,
+    "translate": 20px,
+    "msg-pad": 52px,
+    "font": $font-size-base,
+  ),
+  "lg": (
+    "width": 56px,
+    "height": 30px,
+    "thumb": 26px,
+    "translate": 26px,
+    "msg-pad": 64px,
+    "font": $font-size-lg,
+  ),
+);
+
+@each $name, $size in $switch-sizes {
+  .#{$name} {
+    .switch {
+      width: map.get($size, "width");
+      height: map.get($size, "height");
+    }
+    .thumb {
+      width: map.get($size, "thumb");
+      height: map.get($size, "thumb");
+    }
+    .input:checked + .switch .thumb {
+      transform: translateX(map.get($size, "translate"));
+    }
+    .message {
+      padding-left: map.get($size, "msg-pad");
+    }
+    .label {
+      font-size: map.get($size, "font");
+    }
+  }
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+
+  &:focus-visible + .switch {
+    @include focus-visible;
+  }
+
+  &:checked {
+    + .switch {
+      background-color: $primary-color;
+      .thumb {
+        transform: translateX(20px);
+      } // Default MD için, döngü bunu ezer
+    }
+  }
+
+  &:disabled {
+    ~ .wrapper {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  background-color: $gray-300;
+  border-radius: $radius-full;
+  transition: all $transition-base $transition-timing;
+}
+
+.thumb {
+  position: absolute;
+  left: 2px;
+  background-color: $white;
+  border-radius: 50%;
+  box-shadow: $shadow-sm;
+  transition: transform $transition-base $transition-timing;
+}
+
+.label {
+  color: $text-primary;
+  line-height: 1.4;
+}
+
+.disabled {
+  .wrapper {
+    cursor: not-allowed;
+    opacity: 0.6;
+    &:hover .switch {
+      background-color: $gray-300;
+    }
+  }
+  .label {
+    color: $text-tertiary;
+  }
+}
+
+.helperText {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+}
